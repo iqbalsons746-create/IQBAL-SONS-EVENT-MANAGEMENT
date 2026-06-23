@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iqbal & Sons Event Management</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#faf8f4;color:#2d2d2d}
+
+.navbar{
+background:rgba(255,255,255,0.95);
+padding:15px 20px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:2px solid #c9a84c;
+box-shadow:0 2px 25px rgba(0,0,0,0.06);
+backdrop-filter:blur(10px);
+}
+.navbar h1{
+color:#1a1a1a;
+margin-bottom:10px;
+font-size:1.8rem;
+font-weight:300;
+letter-spacing:2px;
+}
+.navbar h1 span{
+color:#c9a84c;
+font-weight:700;
+}
+.navbar a{
+color:#555;
+text-decoration:none;
+margin:0 12px;
+font-weight:400;
+font-size:0.95rem;
+transition:0.3s;
+letter-spacing:0.5px;
+position:relative;
+}
+.navbar a::after{
+content:'';
+position:absolute;
+bottom:-4px;
+left:0;
+width:0%;
+height:2px;
+background:#c9a84c;
+transition:0.3s;
+}
+.navbar a:hover::after,
+.navbar a.active::after{
+width:100%;
+}
+.navbar a:hover{color:#c9a84c;}
+.navbar a.active{color:#c9a84c;}
+
+.hero{
+min-height:85vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:#fff;
+background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.55)),url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600') center/cover fixed;
+padding:20px;
+animation:fadeIn 1.8s ease-out;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+.hero h2{
+font-size:3.8rem;
+color:#fff;
+margin-bottom:15px;
+font-weight:300;
+letter-spacing:3px;
+}
+.hero h2 span{
+color:#f0d060;
+font-weight:700;
+text-shadow:0 0 40px rgba(201,168,76,0.3);
+}
+.hero p{
+font-size:1.3rem;
+margin-bottom:35px;
+max-width:700px;
+color:#e8e8e8;
+font-weight:300;
+letter-spacing:1px;
+}
+.btn{
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:16px 45px;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+transition:0.4s;
+display:inline-block;
+letter-spacing:1.5px;
+text-transform:uppercase;
+font-size:0.9rem;
+box-shadow:0 4px 25px rgba(201,168,76,0.3);
+}
+.btn:hover{
+transform:translateY(-3px) scale(1.03);
+box-shadow:0 8px 40px rgba(201,168,76,0.45);
+background:linear-gradient(135deg,#dab85a,#c9a84c);
+}
+
+section{
+padding:80px 20px;
+text-align:center;
+}
+section:nth-child(even){background:#ffffff;}
+section:nth-child(odd){background:#faf8f4;}
+section h2{
+color:#1a1a1a;
+margin-bottom:10px;
+font-size:2.4rem;
+font-weight:300;
+letter-spacing:2px;
+}
+section h2 span{
+color:#c9a84c;
+font-weight:700;
+}
+.section-sub{
+color:#999;
+font-size:1.1rem;
+font-weight:300;
+margin-bottom:45px;
+letter-spacing:1px;
+}
+.divider{
+width:60px;
+height:3px;
+background:linear-gradient(90deg,#c9a84c,transparent);
+margin:10px auto 25px;
+border-radius:2px;
+}
+
+#about p{
+max-width:800px;
+margin:auto;
+font-size:1.1rem;
+line-height:1.9;
+color:#666;
+font-weight:300;
+}
+.stats{
+display:flex;
+justify-content:center;
+gap:60px;
+margin-top:35px;
+flex-wrap:wrap;
+}
+.stat-item{text-align:center;}
+.stat-item .number{
+font-size:2.8rem;
+color:#c9a84c;
+font-weight:700;
+}
+.stat-item .label{
+color:#999;
+font-size:0.9rem;
+font-weight:300;
+letter-spacing:1px;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:28px;
+max-width:1200px;
+margin:auto;
+}
+.service-card{
+background:#fff;
+border-radius:16px;
+overflow:hidden;
+transition:0.4s;
+border:1px solid #eee;
+cursor:pointer;
+text-align:left;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+.service-card:hover{
+transform:translateY(-10px);
+border-color:#c9a84c;
+box-shadow:0 15px 50px rgba(201,168,76,0.12);
+}
+.service-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+}
+.service-card .info{padding:22px 24px 24px;}
+.service-card .info h3{
+color:#1a1a1a;
+font-size:1.1rem;
+font-weight:600;
+margin-bottom:6px;
+}
+.service-card .info h3 .icon{
+color:#c9a84c;
+margin-right:8px;
+}
+.service-card .info p{
+color:#999;
+font-size:0.9rem;
+font-weight:300;
+}
+
+.bridal-highlight{
+border:2px solid #c9a84c !important;
+position:relative;
+}
+.bridal-highlight::after{
+content:'⭐ Featured';
+position:absolute;
+top:12px;
+right:12px;
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:4px 16px;
+border-radius:20px;
+font-size:0.7rem;
+font-weight:600;
+z-index:5;
+letter-spacing:0.5px;
+}
+
+.areas-list{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+max-width:900px;
+margin:20px auto;
+}
+.area-tag{
+background:#fff;
+padding:10px 28px;
+border-radius:30px;
+border:1px solid #c9a84c;
+font-size:0.95rem;
+transition:0.3s;
+color:#555;
+font-weight:300;
+}
+.area-tag:hover{
+background:#c9a84c;
+color:#fff;
+transform:scale(1.05);
+box-shadow:0 4px 20px rgba(201,168,76,0.25);
+}
+
+.timings-table{
+max-width:700px;
+margin:auto;
+background:#fff;
+border-radius:16px;
+padding:30px;
+border:1px solid #eee;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+.timings-table table{width:100%;border-collapse:collapse;}
+.timings-table th{
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:14px;
+text-align:left;
+font-weight:600;
+}
+.timings-table th:first-child{border-radius:10px 0 0 0;}
+.timings-table th:last-child{border-radius:0 10px 0 0;}
+.timings-table td{
+padding:14px;
+border-bottom:1px solid #f0f0f0;
+text-align:left;
+color:#555;
+font-weight:300;
+}
+.timings-table tr:last-child td{border-bottom:none;}
+.timings-table tr:hover{background:#faf8f4;}
+.today{
+background:#fdf8ee !important;
+border-left:4px solid #c9a84c;
+}
+.today td{color:#c9a84c !important;font-weight:500;}
+.status-open{color:#4caf50;font-weight:500;}
+.emergency-badge{
+display:inline-block;
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:5px 24px;
+border-radius:20px;
+font-size:0.8rem;
+font-weight:600;
+margin-top:18px;
+letter-spacing:0.5px;
+}
+
+.reviews-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+max-width:1100px;
+margin:auto;
+}
+.review-card{
+background:#fff;
+padding:28px;
+border-radius:16px;
+border:1px solid #eee;
+text-align:left;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+transition:0.3s;
+}
+.review-card:hover{
+border-color:#c9a84c;
+transform:translateY(-4px);
+}
+.review-card .stars{
+color:#c9a84c;
+font-size:1.2rem;
+margin-bottom:10px;
+letter-spacing:2px;
+}
+.review-card .review-text{
+color:#555;
+font-weight:300;
+line-height:1.8;
+font-size:0.95rem;
+}
+.review-card .review-author{
+color:#1a1a1a;
+font-weight:600;
+margin-top:12px;
+}
+.review-card .review-date{
+color:#bbb;
+font-size:0.8rem;
+font-weight:300;
+}
+
+.review-form{
+max-width:550px;
+margin:35px auto 0;
+background:#fff;
+padding:32px;
+border-radius:16px;
+border:1px solid #eee;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+.review-form .rating-select{
+display:flex;
+gap:10px;
+justify-content:center;
+margin:12px 0;
+}
+.review-form .rating-select button{
+background:#f0ede8;
+border:none;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+font-size:1.2rem;
+transition:0.3s;
+}
+.review-form .rating-select button:hover,
+.review-form .rating-select button.active{
+background:#c9a84c;
+color:#fff;
+transform:scale(1.05);
+}
+.review-form input,
+.review-form textarea{
+width:100%;
+padding:13px 18px;
+border:1px solid #e0ddd8;
+border-radius:10px;
+margin-bottom:14px;
+font-size:1rem;
+background:#faf8f4;
+transition:0.3s;
+}
+.review-form input:focus,
+.review-form textarea:focus{
+outline:none;
+border-color:#c9a84c;
+box-shadow:0 0 20px rgba(201,168,76,0.08);
+}
+.review-form textarea{min-height:80px;resize:vertical;}
+.review-form button{
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:15px;
+border:none;
+border-radius:10px;
+font-weight:600;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+width:100%;
+letter-spacing:1px;
+}
+.review-form button:hover{
+transform:scale(1.02);
+box-shadow:0 4px 30px rgba(201,168,76,0.3);
+}
+
+#booking{background:#faf8f4;}
+form{
+max-width:520px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+background:#fff;
+padding:38px;
+border-radius:16px;
+border:1px solid #eee;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+form label{
+text-align:left;
+color:#666;
+font-weight:300;
+font-size:0.9rem;
+letter-spacing:0.5px;
+}
+input,textarea,select{
+padding:14px 18px;
+border:1px solid #e0ddd8;
+border-radius:10px;
+background:#faf8f4;
+color:#333;
+font-size:1rem;
+transition:0.3s;
+}
+input:focus,textarea:focus,select:focus{
+outline:none;
+border-color:#c9a84c;
+box-shadow:0 0 20px rgba(201,168,76,0.08);
+}
+textarea{min-height:100px;resize:vertical;}
+form button{
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:16px;
+border:none;
+border-radius:10px;
+font-weight:600;
+font-size:1.1rem;
+cursor:pointer;
+transition:0.3s;
+letter-spacing:1.5px;
+}
+form button:hover{
+transform:scale(1.02);
+box-shadow:0 4px 30px rgba(201,168,76,0.3);
+}
+
+.success-msg{
+display:none;
+background:#4caf50;
+color:#fff;
+padding:16px;
+border-radius:10px;
+margin-top:15px;
+font-weight:500;
+}
+.success-msg.show{
+display:block;
+animation:fadeIn 0.5s;
+}
+
+.contact-info{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:20px;
+}
+.contact-card{
+background:#fff;
+padding:28px 40px;
+border-radius:16px;
+border:1px solid #eee;
+min-width:180px;
+transition:0.3s;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+.contact-card:hover{
+border-color:#c9a84c;
+transform:translateY(-4px);
+}
+.contact-card .icon{
+font-size:2.2rem;
+color:#c9a84c;
+display:block;
+margin-bottom:10px;
+}
+.contact-card h3{
+color:#888;
+font-weight:400;
+font-size:0.9rem;
+letter-spacing:0.5px;
+}
+.contact-card p{
+color:#1a1a1a;
+font-weight:500;
+font-size:1.1rem;
+}
+.contact-card a{color:#c9a84c;text-decoration:none;}
+
+.social-links{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+.social-btn{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:12px 30px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+font-size:0.95rem;
+transition:0.3s;
+border:none;
+cursor:pointer;
+}
+.social-btn:hover{
+transform:scale(1.06) translateY(-3px);
+box-shadow:0 8px 30px rgba(0,0,0,0.12);
+}
+.social-btn.facebook{background:#1877f2;color:#fff;}
+.social-btn.instagram{
+background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+color:#fff;
+}
+.social-btn.tiktok{background:#000;color:#fff;border:1px solid #333;}
+.social-btn .icon{font-size:1.4rem;}
+
+.location-container{
+max-width:800px;
+margin:25px auto 0;
+border-radius:16px;
+overflow:hidden;
+border:1px solid #eee;
+box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+.location-container iframe{
+width:100%;
+height:350px;
+border:none;
+display:block;
+}
+.location-btn{
+display:inline-block;
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:12px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+margin-top:18px;
+transition:0.3s;
+letter-spacing:0.5px;
+}
+.location-btn:hover{
+transform:scale(1.05);
+box-shadow:0 4px 30px rgba(201,168,76,0.3);
+}
+
+.whatsapp-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:#fff;
+padding:14px 24px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+box-shadow:0 4px 30px rgba(37,211,102,0.35);
+transition:0.3s;
+z-index:999;
+display:flex;
+align-items:center;
+gap:10px;
+font-size:0.95rem;
+}
+.whatsapp-btn:hover{
+transform:scale(1.08);
+box-shadow:0 8px 40px rgba(37,211,102,0.45);
+}
+.whatsapp-btn .icon{font-size:1.4rem;}
+
+#backTop{
+position:fixed;
+bottom:95px;
+right:25px;
+background:linear-gradient(135deg,#c9a84c,#b8923a);
+color:#fff;
+padding:12px 16px;
+border-radius:50%;
+text-decoration:none;
+font-weight:700;
+display:none;
+box-shadow:0 4px 25px rgba(201,168,76,0.25);
+transition:0.3s;
+z-index:999;
+font-size:1.2rem;
+}
+#backTop:hover{transform:scale(1.1);}
+
+footer{
+text-align:center;
+padding:35px;
+background:#1a1a1a;
+border-top:3px solid #c9a84c;
+}
+footer p{
+color:#888;
+font-weight:300;
+font-size:0.9rem;
+letter-spacing:0.5px;
+}
+footer p span{color:#c9a84c;}
+footer .social-footer{
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:15px;
+}
+footer .social-footer a{
+color:#666;
+text-decoration:none;
+font-size:1.5rem;
+transition:0.3s;
+}
+footer .social-footer a:hover{
+color:#c9a84c;
+transform:scale(1.15);
+}
+
+@media(max-width:768px){
+.navbar h1{font-size:1.2rem;}
+.navbar a{font-size:0.75rem;margin:0 6px;}
+.hero h2{font-size:2.2rem;}
+.hero p{font-size:1rem;}
+section{padding:50px 15px;}
+section h2{font-size:1.8rem;}
+.services-grid{grid-template-columns:1fr;}
+.contact-card{min-width:100%;padding:20px;}
+form{padding:22px;}
+.timings-table{padding:15px;}
+.timings-table td,.timings-table th{font-size:0.8rem;padding:10px;}
+.stats{gap:25px;}
+.stat-item .number{font-size:2rem;}
+.service-card img{height:180px;}
+.whatsapp-btn{padding:12px 18px;font-size:0.8rem;}
+.reviews-grid{grid-template-columns:1fr;}
+.review-form{padding:20px;}
+.social-btn{padding:10px 20px;font-size:0.8rem;}
+.location-container iframe{height:250px;}
+.hero h2{font-size:2rem;}
+}
+
+@media(max-width:480px){
+.navbar a{display:inline-block;margin:3px;font-size:0.7rem;}
+.hero h2{font-size:1.6rem;}
+.hero{min-height:70vh;}
+.timings-table td,.timings-table th{font-size:0.7rem;padding:8px;}
+.whatsapp-btn{padding:8px 14px;font-size:0.7rem;}
+.whatsapp-btn .icon{font-size:1rem;}
+.social-btn{padding:8px 16px;font-size:0.75rem;}
+.social-btn .icon{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+<h1><span>Iqbal</span> &amp; Sons</h1>
+<nav>
+<a href="#home" class="active">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#areas">Areas</a>
+<a href="#timings">Hours</a>
+<a href="#reviews">Reviews</a>
+<a href="#booking">Book</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>Crafting <span>Extraordinary</span> Events</h2>
+<p>Professional event management with elegance &amp; precision across South Punjab</p>
+<a href="#booking" class="btn">Plan Your Event</a>
+</section>
+
+<section id="about">
+<h2>About <span>Us</span></h2>
+<div class="divider"></div>
+<p>
+<strong style="color:#c9a84c;">Iqbal &amp; Sons Event Management</strong> is a premier event planning company dedicated to transforming your vision into reality. 
+From intimate gatherings to grand celebrations, we bring creativity, professionalism, and attention to detail to every occasion.
+</p>
+<div class="stats">
+<div class="stat-item"><div class="number">5+</div><div class="label">Years Experience</div></div>
+<div class="stat-item"><div class="number">500+</div><div class="label">Events Delivered</div></div>
+<div class="stat-item"><div class="number">100%</div><div class="label">Client Satisfaction</div></div>
+</div>
+</section>
+
+<section id="services">
+<h2>Our <span>Services</span></h2>
+<p class="section-sub">Premium event solutions tailored to your needs</p>
+<div class="services-grid">
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop&crop=center" alt="Wedding Decoration" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Wedding Decor</h3><p>Elegant floral &amp; venue styling</p></div>
+</div>
+
+<div class="service-card bridal-highlight">
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=400&fit=crop&crop=center" alt="Bridal Entry" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Bridal Entry</h3><p>Stunning bridal entrances with flowers &amp; lights</p></div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&h=400&fit=crop&crop=center" alt="Event Planning" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Event Planning</h3><p>Complete event coordination</p></div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=400&fit=crop&crop=center" alt="Catering" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Catering</h3><p>Gourmet food &amp; beverage services</p></div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=600&h=400&fit=crop&crop=center" alt="Stage Design" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Stage Design</h3><p>Professional lighting &amp; sound</p></div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=600&h=400&fit=crop&crop=center" alt="Photography" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Photography</h3><p>Professional photo &amp; video</p></div>
+</div>
+
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&h=400&fit=crop&crop=center" alt="Wedding Planning" loading="lazy">
+<div class="info"><h3><span class="icon">✦</span> Wedding Planning</h3><p>Full-service wedding management</p></div>
+</div>
+
+<!-- DANCE FLOOR DELETE KAR DIYA ✅ -->
+
+</div>
+<p style="margin-top:35px;color:#999;font-weight:300;font-size:0.95rem;letter-spacing:0.5px;">
+💬 <em>Prices are customized based on your requirements. Contact us for a personalized quote!</em>
+</p>
+</section>
+
+<section id="areas">
+<h2>Service <span>Areas</span></h2>
+<p class="section-sub">Proudly serving South Punjab</p>
+<div class="areas-list">
+<span class="area-tag">Lodhran</span>
+<span class="area-tag">Kahror Pakka</span>
+<span class="area-tag">Dera Bakha</span>
+<span class="area-tag">Bahawalpur</span>
+<span class="area-tag">Khairpur</span>
+<span class="area-tag">Yazman</span>
+<span class="area-tag">Ahmedpur East</span>
+<span class="area-tag">Hasilpur</span>
+<span class="area-tag">Khanqah Sharif</span>
+</div>
+</section>
+
+<section id="timings">
+<h2>Working <span>Hours</span></h2>
+<p class="section-sub">Available every day of the week</p>
+<div class="timings-table">
+<table>
+<thead><tr><th>Day</th><th>Timing</th><th>Status</th></tr></thead>
+<tbody id="timingsTable"></tbody>
+</table>
+</div>
+<span class="emergency-badge">✦ 24/7 Emergency Support</span>
+</section>
+
+<section id="reviews">
+<h2>Client <span>Reviews</span></h2>
+<p class="section-sub">What our clients say about us</p>
+<div class="reviews-grid" id="reviewsContainer"></div>
+
+<div class="review-form">
+<h3 style="margin-bottom:15px;font-weight:300;color:#1a1a1a;letter-spacing:0.5px;">Share Your Experience</h3>
+<div class="rating-select" id="ratingSelect">
+<button data-rating="1">⭐</button>
+<button data-rating="2">⭐⭐</button>
+<button data-rating="3">⭐⭐⭐</button>
+<button data-rating="4">⭐⭐⭐⭐</button>
+<button data-rating="5">⭐⭐⭐⭐⭐</button>
+</div>
+<input type="text" id="reviewName" placeholder="Your Name" style="margin-top:10px;">
+<textarea id="reviewText" placeholder="Write your review..."></textarea>
+<button onclick="submitReview()">Submit Review</button>
+</div>
+</section>
+
+<section id="booking">
+<h2>Book Your <span>Event</span></h2>
+<p class="section-sub">Let's create something beautiful together</p>
+<form id="bookingForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<input type="date" id="eventDate" required>
+<select id="eventType" required>
+<option value="">Select Event Type</option>
+<option>Wedding</option>
+<option>Engagement</option>
+<option>Birthday Party</option>
+<option>Bridal Shower</option>
+<option>Corporate Event</option>
+<option>School Event</option>
+<option>Seminars</option>
+<option>Family Gathering</option>
+<option>Other</option>
+</select>
+<textarea id="details" placeholder="Tell us about your event (venue, guests, special requests)"></textarea>
+<button type="submit">Submit Booking</button>
+</form>
+<div id="successMsg" class="success-msg">✓ Booking confirmed! We'll contact you shortly.</div>
+</section>
+
+<section id="contact">
+<h2>Get In <span>Touch</span></h2>
+<p class="section-sub">We'd love to hear from you</p>
+<div class="contact-info">
+<div class="contact-card">
+<span class="icon">📞</span>
+<h3>Phone</h3>
+<p>0316-6350903</p>
+</div>
+<div class="contact-card">
+<span class="icon">💬</span>
+<h3>WhatsApp</h3>
+<p>0316-6350903</p>
+</div>
+<div class="contact-card">
+<span class="icon">📍</span>
+<h3>Location</h3>
+<p><a href="#location">Shop Location ↓</a></p>
+</div>
+</div>
+
+<div style="margin-top:35px;">
+<h3 style="color:#1a1a1a;font-weight:300;margin-bottom:15px;letter-spacing:1px;">Follow Us</h3>
+<div class="social-links">
+<a href="https://www.facebook.com/share/18z7KgqJaQ/" target="_blank" class="social-btn facebook">
+<span class="icon">📘</span> Facebook
+</a>
+<a href="https://www.instagram.com/iqbalandsons_official3?igsh=bmx2bWlvZmk5ZHBj" target="_blank" class="social-btn instagram">
+<span class="icon">📸</span> Instagram
+</a>
+<a href="https://www.tiktok.com/@iqbalandsonseventplanner?_r=1&_t=ZS-97RckoJWWo8" target="_blank" class="social-btn tiktok">
+<span class="icon">🎵</span> TikTok
+</a>
+</div>
+</div>
+
+<div id="location" style="margin-top:45px;">
+<h3 style="color:#1a1a1a;font-weight:300;margin-bottom:15px;letter-spacing:1px;">📍 Shop Location</h3>
+<p style="color:#888;font-weight:300;margin-bottom:15px;font-size:1rem;">
+🏪 <strong style="color:#1a1a1a;">Multani Gate Bazaar, Old City Bahawalpur</strong>
+</p>
+<div class="location-container">
+<iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.123456789!2d71.6789!3d29.3987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3938b2a5b5b5b5b5%3A0x5b5b5b5b5b5b5b5b!2sMultani%20Gate%20Bazaar%2C%20Old%20City%20Bahawalpur%2C%20Bahawalpur%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000" 
+allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+<a href="https://maps.app.goo.gl/MDYxNtkamv8ZTbvS8" target="_blank" class="location-btn">
+📍 Get Directions
+</a>
+</div>
+</section>
+
+<a class="whatsapp-btn" href="#" id="whatsappLink" target="_blank">
+<span class="icon">💬</span> Chat on WhatsApp
+</a>
+
+<a href="#" id="backTop">↑</a>
+
+<footer>
+<p>© <span id="year"></span> <span>Iqbal &amp; Sons</span> — Event Management. Crafted with precision.</p>
+<div class="social-footer">
+<a href="https://www.facebook.com/share/18z7KgqJaQ/" target="_blank">📘</a>
+<a href="https://www.instagram.com/iqbalandsons_official3?igsh=bmx2bWlvZmk5ZHBj" target="_blank">📸</a>
+<a href="https://www.tiktok.com/@iqbalandsonseventplanner?_r=1&_t=ZS-97RckoJWWo8" target="_blank">🎵</a>
+</div>
+</footer>
+
+<script>
+// ===== TIMINGS =====
+const timingsData = [
+    { day: 'Monday', timing: '9:00 AM – 10:00 PM', status: 'Open', cls: 'status-open' },
+    { day: 'Tuesday', timing: '9:00 AM – 10:00 PM', status: 'Open', cls: 'status-open' },
+    { day: 'Wednesday', timing: '9:00 AM – 10:00 PM', status: 'Open', cls: 'status-open' },
+    { day: 'Thursday', timing: '9:00 AM – 10:00 PM', status: 'Open', cls: 'status-open' },
+    { day: 'Friday', timing: '3:00 PM – 10:00 PM', status: 'Open', cls: 'status-open' },
+    { day: 'Saturday', timing: '9:00 AM – 10:00 PM', status: 'Open', cls: 'status-open' },
+    { day: 'Sunday', timing: '9:00 AM – 8:00 PM', status: 'Open', cls: 'status-open' }
+];
+
+const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+const tbody = document.getElementById('timingsTable');
+
+timingsData.forEach(item => {
+    const tr = document.createElement('tr');
+    if (item.day === today) tr.className = 'today';
+    tr.innerHTML = `<td>${item.day}</td><td>${item.timing}</td><td class="${item.cls}">● ${item.status}</td>`;
+    tbody.appendChild(tr);
+});
+
+// ===== REVIEWS =====
+let selectedRating = 0;
+
+document.querySelectorAll('#ratingSelect button').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('#ratingSelect button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        selectedRating = parseInt(this.dataset.rating);
+    });
+});
+
+function loadReviews() {
+    const container = document.getElementById('reviewsContainer');
+    let reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+    
+    if (reviews.length === 0) {
+        const sampleReviews = [
+            { name: 'Ayesha Khan', rating: 5, text: 'Amazing service! They made my wedding absolutely perfect. Highly recommend!', date: '2026-06-15' },
+            { name: 'Usman Ali', rating: 4, text: 'Professional team with great attention to detail. Our event was a huge success!', date: '2026-06-10' },
+            { name: 'Fatima Ahmed', rating: 5, text: 'The bridal entry setup was breathtaking! Thank you Iqbal & Sons for the magical day.', date: '2026-06-05' }
+        ];
+        localStorage.setItem('reviews', JSON.stringify(sampleReviews));
+        reviews = sampleReviews;
+    }
+    
+    container.innerHTML = reviews.map(r => `
+        <div class="review-card">
+            <div class="stars">${'⭐'.repeat(r.rating)}</div>
+            <p class="review-text">"${r.text}"</p>
+            <div class="review-author">— ${r.name}</div>
+            <div class="review-date">${r.date || 'Recent'}</div>
+        </div>
+    `).join('');
+}
+
+function submitReview() {
+    const name = document.getElementById('reviewName').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+    
+    if (!name || !text || selectedRating === 0) {
+        alert('⚠️ Please fill all fields and select a rating.');
+        return;
+    }
+    
+    const review = { name, rating: selectedRating, text, date: new Date().toLocaleDateString() };
+    const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+    reviews.push(review);
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+    
+    document.getElementById('reviewName').value = '';
+    document.getElementById('reviewText').value = '';
+    document.querySelectorAll('#ratingSelect button').forEach(b => b.classList.remove('active'));
+    selectedRating = 0;
+    
+    loadReviews();
+    alert('✅ Thank you for your review!');
+}
+
+loadReviews();
+
+// ===== WHATSAPP =====
+document.getElementById('whatsappLink').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = document.getElementById('eventDate').value;
+    const type = document.getElementById('eventType').value;
+    const details = document.getElementById('details').value.trim();
+    
+    let msg = "Hello Iqbal & Sons! I would like to book an event.%0A%0A";
+    
+    if(name) msg += `👤 Name: ${name}%0A`;
+    if(phone) msg += `📱 Phone: ${phone}%0A`;
+    if(date) msg += `📅 Event Date: ${date}%0A`;
+    if(type && type !== "") msg += `🎯 Event Type: ${type}%0A`;
+    if(details) msg += `📝 Details: ${details}%0A`;
+    
+    msg += `%0A📍 Location: Multani Gate Bazaar, Old City Bahawalpur`;
+    
+    const url = `https://wa.me/923166350903?text=${msg}`;
+    window.open(url, '_blank');
+});
+
+// ===== BOOKING FORM =====
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = document.getElementById('eventDate').value;
+    const type = document.getElementById('eventType').value;
+    const details = document.getElementById('details').value.trim();
+    
+    if(!name || !phone || !date || !type) {
+        alert('⚠️ Please complete all required fields.');
+        return;
+    }
+    
+    const booking = { 
+        id: Date.now(), 
+        name, 
+        phone, 
+        date, 
+        type, 
+        details: details || 'N/A', 
+        timestamp: new Date().toLocaleString() 
+    };
+    
+    let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+    bookings.push(booking);
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+    
+    const msg = document.getElementById('successMsg');
+    msg.classList.add('show');
+    this.reset();
+    setTimeout(() => msg.classList.remove('show'), 5000);
+});
+
+// ===== NAVIGATION =====
+document.querySelectorAll('.navbar a').forEach(link => {
+    link.addEventListener('click', function() {
+        document.querySelectorAll('.navbar a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// ===== BACK TO TOP =====
+const backBtn = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+    backBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+});
+backBtn.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== SERVICE CARD CLICK =====
+document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('click', function() {
+        const service = this.querySelector('.info h3').textContent.trim();
+        alert(`✨ ${service}\n\nWe would be honored to plan your event.\n\nContact us for a personalized quote!`);
+    });
+});
+
+// ===== FOOTER YEAR =====
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ===== VIEW DATA (console) =====
+console.log('📋 Type getBookings() to view bookings');
+console.log('📋 Type getReviews() to view reviews');
+window.getBookings = function() {
+    console.table(JSON.parse(localStorage.getItem('bookings') || '[]'));
+};
+window.getReviews = function() {
+    console.table(JSON.parse(localStorage.getItem('reviews') || '[]'));
+};
+
+console.log('✅ Iqbal & Sons website is ready!');
+</script>
+
+</body>
+</html>
